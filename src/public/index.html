@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoLead AI | Transforme leads em oportunidades</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <nav>
+    <div class="container">
+      <div class="logo"><span class="logo-dot"></span>AutoLead AI</div>
+      <a class="nav-cta" href="#form">Quero entender</a>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div>
+      <span class="eyebrow live-tag"><span class="live-dot"></span>Automação de leads, ativa 24h</span>
+      <h1>Seu próximo cliente pode estar esperando. <em>Não deixe esse lead esperando também.</em></h1>
+      <p class="lead">O AutoLead AI captura cada oportunidade, entende o contexto e entrega o próximo passo para sua
+        equipe agir com rapidez — antes que o interesse esfrie.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#form">Quero parar de perder leads</a>
+        <a class="btn-ghost" href="#como-funciona">Entender como funciona ↓</a>
+      </div>
+    </div>
+    <div class="pipeline-card" id="pipeline" aria-label="Pipeline de automação de leads">
+      <span class="live-tag"><span class="live-dot"></span>Pipeline trabalhando em tempo real</span>
+      <div class="pipeline">
+        <div class="node" data-step="0">
+          <div class="node-icon">▤</div>
+          <div>
+            <div class="node-label">Lead demonstra interesse</div>
+            <div class="node-sub">nome, e-mail, desafio</div>
+          </div>
+        </div>
+        <div class="connector"></div>
+        <div class="node" data-step="1">
+          <div class="node-icon">↳</div>
+          <div>
+            <div class="node-label">O contato entra no fluxo</div>
+            <div class="node-sub">recebimento automático</div>
+          </div>
+        </div>
+        <div class="connector"></div>
+        <div class="node" data-step="2">
+          <div class="node-icon">◆</div>
+          <div>
+            <div class="node-label">IA interpreta o cenário</div>
+            <div class="node-sub">perfil · urgência · intenção</div>
+          </div>
+        </div>
+        <div class="connector"></div>
+        <div class="node" data-step="3">
+          <div class="node-icon">▦</div>
+          <div>
+            <div class="node-label">Tudo fica organizado</div>
+            <div class="node-sub">dados centralizados</div>
+          </div>
+        </div>
+        <div class="connector"></div>
+        <div class="node" data-step="4">
+          <div class="node-icon">✉</div>
+          <div>
+            <div class="node-label">Sua equipe recebe o contexto</div>
+            <div class="node-sub">pronto para uma boa conversa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="strip">
+    <div class="container">
+      <div><strong>&lt; 10s</strong>do envio à notificação</div>
+      <div><strong>0</strong>atualizações manuais</div>
+      <div><strong>100%</strong>dos leads com contexto</div>
+    </div>
+  </div>
+
+  <section id="como-funciona" class="container">
+    <div class="section-head">
+      <span class="kicker">Como funciona</span>
+      <h2>Menos operação. Mais tempo para vender.</h2>
+      <p>Um fluxo inteligente transforma o formulário do seu site em uma ponte direta entre o interesse do lead e a ação
+        da sua equipe.</p>
+    </div>
+    <div class="grid-3">
+      <div class="service-card">
+        <span class="num">01</span>
+        <h3>Capture cada oportunidade</h3>
+        <p>Assim que o lead preenche o formulário, seus dados entram no fluxo automaticamente. Nada de depender de
+          planilhas abertas, caixas de entrada ou conferências manuais.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">02</span>
+        <h3>Entenda antes de responder</h3>
+        <p>A IA organiza as informações, identifica o desafio, o nível de urgência e a intenção do contato. Sua equipe
+          deixa de começar no escuro.</p>
+      </div>
+      <div class="service-card">
+        <span class="num">03</span>
+        <h3>Avise quem precisa agir</h3>
+        <p>O responsável recebe um resumo claro, no momento certo, para iniciar uma conversa mais rápida, relevante e
+          preparada para avançar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="form" class="container">
+    <div class="section-head" style="margin:0 auto 32px;text-align:center;max-width:520px">
+      <span class="kicker center">Começar agora</span>
+      <h2>Descubra como esse fluxo pode funcionar no seu negócio</h2>
+      <p>Conte um pouco sobre sua operação. Vamos identificar onde a automação pode recuperar tempo e oportunidades.</p>
+    </div>
+    <div class="form-wrap">
+      <form id="leadForm">
+        <div class="form-row"><label for="nome">Como podemos chamar você?</label><input id="nome" name="nome"
+            type="text" required /></div>
+        <div class="form-row"><label for="email">Seu melhor e-mail</label><input id="email" name="email" type="email"
+            required /></div>
+        <div class="form-row"><label for="telefone">Telefone / WhatsApp</label><input id="telefone" name="telefone"
+            type="tel" minlength="14" maxlength="15" placeholder="(11) 99999-9999" required /></div>
+        <div class="form-row">
+          <label for="desafio">Onde está o principal gargalo hoje?</label>
+          <select id="desafio" name="desafio" required>
+            <option value="">Selecione uma opção</option>
+            <option value="Os leads esfriam antes de serem atendidos">Os leads esfriam antes de serem atendidos</option>
+            <option value="As mensagens não chegam ao lugar certo">As mensagens não chegam ao lugar certo</option>
+            <option value="Quero automatizar parte do atendimento">Quero automatizar parte do atendimento</option>
+            <option value="Quero transformar mais oportunidades em vendas">Quero transformar mais oportunidades em
+              vendas</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="prazo">Quando você gostaria de colocar isso em prática?</label>
+          <select id="prazo" name="prazo" required>
+            <option value="">Selecione uma opção</option>
+            <option value="Imediato">O quanto antes</option>
+            <option value="Nas próximas 2 semanas">Nas próximas 2 semanas</option>
+            <option value="Dentro de 30 dias">Dentro de 30 dias</option>
+            <option value="Ainda estou avaliando">Ainda estou entendendo as possibilidades</option>
+          </select>
+        </div>
+        <div class="form-row"><label for="mensagem">Existe algum contexto importante?</label><textarea id="mensagem"
+            name="mensagem" placeholder="Em uma frase, conte o que você gostaria de melhorar..."></textarea></div>
+        <button class="submit-btn" id="submitButton" type="submit">Quero analisar meu fluxo</button>
+        <div class="form-status" id="formStatus" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div>AutoLead AI — Automação e Desenvolvimento Web</div>
+    <div>Mais contexto para cada conversa.</div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+
+</html>

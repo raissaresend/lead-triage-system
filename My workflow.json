@@ -1,0 +1,292 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "42d76815-9cc1-4eb5-86e7-318cda155949",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "93f166de-1ccd-40ee-95a8-c332790e68ca",
+      "name": "Webhook",
+      "webhookId": "42d76815-9cc1-4eb5-86e7-318cda155949"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-pro",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-pro"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Você é um assistente de triagem comercial sênior. \nAbaixo estão os dados do lead que acabou de entrar:\nDesafio: {{$json.body.desafio}}\nPrazo: {{$json.body.prazo}}\nMensagem: {{$json.body.mensagem}}\n\nDevolva APENAS um JSON válido seguindo as regras abaixo.\n\nREGRAS RÍGIDAS PARA URGÊNCIA (Siga o prazo estritamente):\n- Use \"Alta\" APENAS SE o Prazo for \"Imediato\" ou \"Nas próximas 2 semanas\".\n- Use \"Média\" SEMPRE que o Prazo for \"Dentro de 30 dias\" (não mude para alta, mesmo que o problema pareça grave).\n- Use \"Baixa\" SE o Prazo for \"Ainda estou avaliando\".\n\nREGRAS RÍGIDAS PARA CATEGORIA:\n- \"Vendas\": se o foco for conversão, leads esfriando ou fechamento.\n- \"Operações\": se o foco for organização, automação de mensagens ou falhas de CRM.\n- \"Estratégia\": se for um problema muito genérico ou sem dor clara.\n\nREGRAS PARA O RESUMO:\n- Escreva uma única frase (máximo 15 palavras) resumindo o cenário para o vendedor agir rapidamente.\n\nFormato exigido:\n{\n  \"categoria\": \"...\",\n  \"urgencia\": \"...\",\n  \"resumo\": \"Explique em até 15 palavras o cenário do lead para o vendedor.\"\n}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "05f0a55f-8b35-4688-af5a-4dcc5454d784",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "XWTlZAoL6cxiUp20",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19hobT-Zy95u6wct8iU2UIJcGhP3lcy3Q8m9cdmoVg_8",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19hobT-Zy95u6wct8iU2UIJcGhP3lcy3Q8m9cdmoVg_8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19hobT-Zy95u6wct8iU2UIJcGhP3lcy3Q8m9cdmoVg_8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nome": "={{ $('Webhook').item.json.body.nome }}",
+            "Email": "={{ $('Webhook').item.json.body.email }}",
+            "Telefone": "={{ $('Webhook').item.json.body.telefone }}",
+            "Desafio": "={{ $('Webhook').item.json.body.desafio }}",
+            "Categoria": "={{ JSON.parse($json.content.parts[0].text.replace(/```json/g, '').replace(/```/g, '')).categoria }}",
+            "Urgencia": "={{ JSON.parse($json.content.parts[0].text.replace(/```json/g, '').replace(/```/g, '')).urgencia }}",
+            "Resumo": "={{ JSON.parse($json.content.parts[0].text.replace(/```json/g, '').replace(/```/g, '')).resumo }}",
+            "Mensagem": "={{ $('Webhook').item.json.body.mensagem }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Telefone",
+              "displayName": "Telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Desafio",
+              "displayName": "Desafio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Categoria",
+              "displayName": "Categoria",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Urgencia",
+              "displayName": "Urgencia",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Resumo",
+              "displayName": "Resumo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Mensagem",
+              "displayName": "Mensagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        496,
+        0
+      ],
+      "id": "ff489e56-2d8c-4234-97b8-39815ec91c48",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FzmjgXCCehgzQaFA",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "1076910875",
+        "text": "=🚨 NOVO LEAD QUENTE! 🚨  \n\n👤 Nome: {{ $json.Nome }}\n📞 Telefone: {{ $json.Telefone }}\n📂 Categoria: {{ $json.Categoria }}\n🔥 Urgência: {{ $json.Urgencia }}\n📝 Resumo da IA: {{ $json.Resumo }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        0
+      ],
+      "id": "8cf18f8e-329c-4093-a40d-fe7632d16851",
+      "name": "Send a text message",
+      "webhookId": "2af1ae17-48cd-4ca0-8d14-a0d816eb57cd",
+      "credentials": {
+        "telegramApi": {
+          "id": "PRMpDQXwD52aOgl4",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "raissa.b.resende@gmail.com",
+        "subject": "=Novo Lead Quente: {{ $('Append row in sheet').item.json.Nome }}",
+        "message": "=🚨 NOVO LEAD QUENTE! 🚨  \n\n👤 Nome: {{ $('Append row in sheet').item.json.Nome }}\n📞 Telefone: {{ $('Append row in sheet').item.json.Telefone }}\n📂 Categoria: {{ $('Append row in sheet').item.json.Categoria }}\n🔥 Urgência: {{ $('Append row in sheet').item.json.Urgencia }}\n📝 Resumo da IA: {{ $('Append row in sheet').item.json.Resumo }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        736,
+        144
+      ],
+      "id": "8f424ec9-a569-4afb-97d9-e763a741cf92",
+      "name": "Send a message",
+      "webhookId": "9c520056-0f96-476d-bfaf-9f20cf6aae10",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "NtVdVtodhomDptNI",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "ae35bb37-9c60-4891-92d3-30ef2afd2c73",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "06ca30ea83e6ed6ae7469ff24ac5226a541cc73eada93b8c13158e91d2c84843"
+  },
+  "nodeGroups": [],
+  "id": "15H3Hxo3Ynf27WbZ",
+  "tags": []
+}
